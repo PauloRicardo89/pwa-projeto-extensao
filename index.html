@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Papelaria Ponto &amp; Vírgula — Projeto de Extensão</title>
+  <meta name="description" content="Papelaria Ponto & Vírgula: cadernos, estojos e material escolar no seu bairro.">
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonte personalizada (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style> body { font-family: 'Poppins', sans-serif; } </style>
+
+  <!-- Manifest PWA -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+  <!-- Cor do tema do app (PWA) -->
+  <meta name="theme-color" content="#3730a3">
+</head>
+<body class="min-h-screen bg-amber-50 text-slate-800">
+  <!-- Link pular para conteúdo (Acessibilidade) -->
+  <a href="#inicio"
+     class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-indigo-800 text-white px-3 py-2 rounded z-50">
+     Ir para o conteúdo principal
+  </a>
+
+  <div id="app">
+    <!-- Cabeçalho com a identidade da papelaria -->
+    <header class="bg-indigo-800 text-white">
+      <div class="max-w-5xl mx-auto px-4 py-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <img src="icons/icon-192.png" alt="" width="48" height="48" class="h-12 w-12 rounded-lg shadow">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-bold leading-tight">Papelaria Ponto &amp; Vírgula</h1>
+            <p class="text-amber-200 text-sm">Material escolar e escritório no seu bairro</p>
+          </div>
+        </div>
+
+        <!-- Navegação responsiva -->
+        <nav aria-label="Navegação principal" class="w-full md:w-auto">
+          <button
+            class="md:hidden inline-flex items-center gap-2 rounded bg-amber-300 px-3 py-2 font-semibold text-indigo-950
+                   focus:outline-none focus:ring-2 focus:ring-white"
+            @click="menuAberto = !menuAberto"
+            :aria-expanded="menuAberto.toString()"
+            aria-controls="menu-principal">
+            ☰ Menu
+          </button>
+
+          <ul id="menu-principal" class="mt-3 md:mt-0 md:flex md:gap-6 space-y-2 md:space-y-0"
+              :class="menuAberto ? 'block' : 'hidden md:flex'">
+            <li><a class="hover:text-amber-200 hover:underline focus:outline-none focus:ring-2 focus:ring-amber-300 rounded" href="#inicio">Início</a></li>
+            <li><a class="hover:text-amber-200 hover:underline focus:outline-none focus:ring-2 focus:ring-amber-300 rounded" href="#sobre">Vitrine</a></li>
+            <li><a class="hover:text-amber-200 hover:underline focus:outline-none focus:ring-2 focus:ring-amber-300 rounded" href="#contato">Carrinho</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 pb-16">
+      <!-- Destaque com imagem -->
+      <section id="inicio" aria-labelledby="sec-intro"
+               class="mt-6 grid gap-6 md:grid-cols-2 items-center bg-white rounded-2xl shadow p-6">
+        <div>
+          <h2 id="sec-intro" class="text-2xl font-bold text-indigo-900">Volta às aulas sem complicação</h2>
+          <p class="mt-2 text-slate-700">
+            Cadernos, estojos, apontadores e tudo o que a turma precisa, com preço justo e atendimento de vizinho.
+          </p>
+          <p class="mt-4">Visitas de hoje: <strong class="text-indigo-800">{{ contador }}</strong></p>
+          <button
+            class="mt-3 inline-flex items-center gap-2 rounded-lg bg-indigo-700 px-4 py-2 text-white
+                   hover:bg-indigo-800 focus:outline-none focus:ring-2 focus:ring-amber-400"
+            aria-label="Somar um ao contador de visitas"
+            @click="contador++">Somar +1</button>
+        </div>
+        <img src="img/papelaria.png" width="1200" height="480"
+             alt="Ilustração de material escolar: caderno azul, lápis, estojo, régua e borracha"
+             class="w-full h-auto rounded-xl shadow">
+      </section>
+
+      <!-- CENÁRIO C — Vitrine + Carrinho -->
+      <section id="sobre" aria-labelledby="vitrine" class="bg-white rounded-2xl shadow p-6 mt-6">
+        <h2 id="vitrine" class="text-xl font-bold text-indigo-900">Vitrine</h2>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <article v-for="p in produtos" :key="p.id"
+                   class="rounded-xl border border-amber-200 bg-amber-50 p-4 flex flex-col">
+            <span class="text-3xl" aria-hidden="true">{{ p.icone }}</span>
+            <h3 class="mt-2 font-semibold">{{ p.nome }}</h3>
+            <p class="text-slate-700">R$ {{ p.preco.toFixed(2) }}</p>
+            <button class="mt-3 self-start rounded bg-indigo-700 px-3 py-1 text-white hover:bg-indigo-800 focus:outline-none focus:ring-2 focus:ring-amber-400"
+                    @click="adicionarCarrinho(p)" :aria-label="'Adicionar ' + p.nome + ' ao carrinho'">Adicionar</button>
+          </article>
+        </div>
+      </section>
+
+      <section id="contato" aria-labelledby="carrinho" class="bg-white rounded-2xl shadow p-6 mt-6">
+        <h2 id="carrinho" class="text-xl font-bold text-indigo-900">Carrinho</h2>
+        <p class="mt-2">Itens: <strong class="text-indigo-800">{{ carrinho.length }}</strong></p>
+        <ul class="mt-3 space-y-2">
+          <li v-for="(c, idx) in carrinho" :key="idx"
+              class="flex items-center justify-between gap-3 border-b border-slate-200 pb-2">
+            <span>{{ c.nome }} — R$ {{ c.preco.toFixed(2) }}</span>
+            <button class="rounded bg-slate-200 px-3 py-1 hover:bg-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                    @click="removerCarrinho(idx)" :aria-label="'Remover ' + c.nome + ' do carrinho'">Remover</button>
+          </li>
+        </ul>
+        <!-- Etapa 3 (Caso C): valor total do carrinho -->
+        <p class="mt-4 text-sky-800 font-semibold">
+          Total: R$ {{ carrinho.reduce((t, p) => t + p.preco, 0).toFixed(2) }}
+        </p>
+      </section>
+    </main>
+
+    <footer class="bg-indigo-900 text-indigo-100">
+      <div class="max-w-5xl mx-auto px-4 py-6 text-sm">
+        <p>© 2026 Papelaria Ponto &amp; Vírgula (marca fictícia) — Projeto de Extensão Front-end · UniCarioca</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Vue 3 (CDN, produção) -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+
+  <!-- App -->
+  <script src="main.js"></script>
+
+  <!-- Registro do Service Worker (PWA) -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
+  </script>
+</body>
+</html>

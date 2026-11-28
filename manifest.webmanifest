@@ -1,0 +1,15 @@
+{
+  "name": "Papelaria Ponto & Vírgula",
+  "short_name": "Ponto & Vírgula",
+  "description": "Vitrine e carrinho da Papelaria Ponto & Vírgula (Projeto de Extensão Front-end).",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffbeb",
+  "theme_color": "#3730a3",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
